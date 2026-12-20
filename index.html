@@ -14,16 +14,16 @@ scripts:
   <div class="hero__inner container">
     <div class="hero__content" data-swarm-avoid>
       <img class="hero__photo" src="{{ '/assets/profile-picture.jpg' | relative_url }}" alt="Portrait of Federico Rullo" width="104" height="104">
-      <p class="eyebrow eyebrow--hero">ML Engineer · Milan</p>
+      <p class="eyebrow eyebrow--hero">{{ site.role }} · Milan</p>
       <h1 class="hero__title" id="hero-title">Federico Rullo</h1>
       <p class="hero__lede">
-        I'm an ML Engineer at <strong>GFT Technologies SE</strong> in Milan, with
-        {{ years }}+ years of experience building and operating production AI systems and
-        leading teams on EU research projects. I take systems from prototype to commercial
-        deployment: retrieval and agent architecture, the backend that serves it, and the
-        MLOps and evaluation that make it safe to ship.
+        I'm an {{ site.role }} at <strong>GFT Technologies SE</strong> in Milan, with
+        {{ years }}+ years of experience taking AI systems from prototype to production and
+        leading small engineering teams. I work hypothesis-first: experiments, baselines and
+        ablations decide which approach goes to production. Right now I lead the development
+        of an on-premises agentic platform built on fine-tuned small language models.
       </p>
-      <p class="hero__topics">RAG &amp; agents · MLOps · Multi-agent RL · Game development</p>
+      <p class="hero__topics">Small language models · Agents &amp; retrieval · MLOps · Multi-agent RL</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="{{ '/projects/' | relative_url }}">See my projects {% include icon.html name="arrow-right" px=16 %}</a>
         <a class="btn btn--ghost" href="mailto:{{ site.email }}">{% include icon.html name="mail" px=16 %} Get in touch</a>
@@ -44,61 +44,74 @@ scripts:
   <ul class="stats" aria-label="At a glance">
     <li class="stat"><span class="stat__value">{{ years }}+</span><span class="stat__label">Years in ML engineering</span></li>
     <li class="stat"><span class="stat__value">7</span><span class="stat__label">EU research projects</span></li>
+    <li class="stat"><span class="stat__value">€2M+</span><span class="stat__label">Secured by 9 EU Horizon proposals I co-authored</span></li>
     <li class="stat"><span class="stat__value">1</span><span class="stat__label">Large RAG fast-prototyping project</span></li>
     <li class="stat"><span class="stat__value">3</span><span class="stat__label">Countries lived in</span></li>
     <li class="stat"><span class="stat__value">3</span><span class="stat__label">Languages spoken</span></li>
   </ul>
 
-  <section class="section" aria-labelledby="now-title">
-    <div class="section__head">
-      <p class="eyebrow">Now</p>
-      <h2 id="now-title">What I'm working on</h2>
+  <section class="section" aria-labelledby="path-title">
+    <div class="section__head section__head--split">
+      <div>
+        <p class="eyebrow">History</p>
+        <h2 id="path-title">My path so far</h2>
+      </div>
+      <a class="more-link" href="{{ '/experience/' | relative_url }}">Full experience {% include icon.html name="arrow-right" px=16 %}</a>
     </div>
-    <div class="grid grid--2">
-      <article class="card now">
-        <p class="now__kicker">EU project · Task lead</p>
-        <h3>VIGILANCE</h3>
-        <p>Leading the agent repository and orchestration workstreams of a cybersecurity agent platform: tool-using LangGraph agents over a Neo4j knowledge graph and Qdrant retrieval, with the evaluation harness and MLOps that decide what reaches production.</p>
-      </article>
-      <article class="card now">
-        <p class="now__kicker">Research funding</p>
-        <h3>EU Horizon proposals</h3>
-        <p>Writing the AI side of EU proposals: €2M+ secured so far, plus technical contributions to the €45M GRAVITON and €35M AGENTIUM consortium bids.</p>
-      </article>
-      <article class="card now">
-        <p class="now__kicker">Game development</p>
-        <h3>HD-2D Dungeon Adventure</h3>
-        <p>Building an HD-2D-style dungeon adventure in Unreal Engine 5 with C++ and PaperZD. <a href="{{ '/games/' | relative_url }}">See the games</a>.</p>
-      </article>
-      <article class="card now">
-        <p class="now__kicker">Learning</p>
-        <h3>ML Zoomcamp</h3>
-        <p>Working through model deployment with FastAPI and Docker, serverless inference on AWS Lambda, and Kubernetes. <a href="https://github.com/rullo16/ml-zoomcamp-ex" target="_blank" rel="noopener">Follow along on GitHub</a>.</p>
-      </article>
-    </div>
+    {% include career-timeline.html id="home-timeline" %}
   </section>
 
-  <section class="section feature" aria-labelledby="feature-title">
-    <div class="feature__text">
-      <p class="eyebrow">Featured research</p>
-      <h2 id="feature-title">Teaching a drone swarm to fly through clutter</h2>
-      <p>
-        For my MSc dissertation, carried out with Kyushu University, I trained drones in a Unity
-        simulation to reach their goals using only their own camera and sensors. On open levels the
-        MAPPO policy matches a hand-tuned controller that is handed the exact goal direction. On the
-        cluttered level it is the only method that succeeds: 99.5% against 67%.
-      </p>
-      <p>
-        The ablations show what mattered most. Without the staged curriculum, success on that level
-        drops from 99.5% to 8.5%.
-      </p>
-      <ul class="links">
-        <li><a class="link-pill" href="{{ '/projects/#mappo-drones' | relative_url }}">{% include icon.html name="arrow-right" px=16 %}<span>Read the case study</span></a></li>
-        <li><a class="link-pill" href="https://github.com/rullo16/MAPPO_Drones" target="_blank" rel="noopener">{% include icon.html name="github" px=16 %}<span>Code</span></a></li>
-      </ul>
+  <section class="section" aria-labelledby="results-title">
+    <div class="section__head">
+      <p class="eyebrow">Results</p>
+      <h2 id="results-title">Measured against a baseline</h2>
+      <p class="lede">Two pieces of work where the numbers, the baselines and the ablations are on the page.</p>
     </div>
-    <div class="feature__chart">
-      {% include results-chart.html id="home-results" %}
+
+    <div class="feature">
+      <div class="feature__text">
+        <p class="eyebrow">Current work · GFT</p>
+        <h3 class="feature__title">What fine-tuning did to a 360M-parameter model</h3>
+        <p>
+          VIGILANCE routes each task to a specialised small language model rather than a single
+          large model, and is built for on-premises, CPU-based deployment. Fine-tuning a
+          360M-parameter cybersecurity agent with LoRA/QLoRA raised its grounded token-F1 from 0.64
+          to 0.90 and its correct citations from 0 to 0.86 against its base model.
+        </p>
+        <p>The fine-tuned agent also refused 13 of 14 unanswerable questions. The base model refused none.</p>
+        <ul class="links">
+          <li><a class="link-pill" href="{{ '/projects/#vigilance' | relative_url }}">{% include icon.html name="arrow-right" px=16 %}<span>Read the VIGILANCE case study</span></a></li>
+        </ul>
+      </div>
+      <div class="feature__chart">
+        {% include before-after-chart.html id="home-slm" %}
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text">
+        <p class="eyebrow">Research · Kyushu University</p>
+        <h3 class="feature__title">Teaching a drone swarm to fly through clutter</h3>
+        <p>
+          For my MSc thesis, conducted at Kyushu University, I trained drones in a Unity simulation
+          to reach their goals using only their own camera and sensors. An earlier training run
+          plateaued at 2% success. After I found and fixed five root causes and made the reward
+          potential-based, the policy reached 99.5% on the hardest level, against 67% for a
+          privileged controller and 0% for a model-based MPPI planner.
+        </p>
+        <p>
+          The ablations show what mattered. Without the staged curriculum, success on that level
+          drops to 8.5%. With a random vision encoder it is 86.5%. The curiosity module turned out
+          to be unnecessary.
+        </p>
+        <ul class="links">
+          <li><a class="link-pill" href="{{ '/projects/#mappo-drones' | relative_url }}">{% include icon.html name="arrow-right" px=16 %}<span>Read the drone case study</span></a></li>
+          <li><a class="link-pill" href="https://github.com/rullo16/MAPPO_Drones" target="_blank" rel="noopener">{% include icon.html name="github" px=16 %}<span>Code</span></a></li>
+        </ul>
+      </div>
+      <div class="feature__chart">
+        {% include results-chart.html id="home-results" %}
+      </div>
     </div>
   </section>
 
@@ -119,9 +132,33 @@ scripts:
     </div>
   </section>
 
+  <section class="section" aria-labelledby="now-title">
+    <div class="section__head">
+      <p class="eyebrow">Now</p>
+      <h2 id="now-title">What I'm working on</h2>
+    </div>
+    <div class="grid grid--3">
+      <article class="card now">
+        <p class="now__kicker">GFT · Task lead</p>
+        <h3>VIGILANCE</h3>
+        <p>Leading the development of an on-premises agentic platform built on fine-tuned, quantised small language models. Adoption is planned in Spain and Germany. <a href="{{ '/projects/#vigilance' | relative_url }}">See the VIGILANCE results</a>.</p>
+      </article>
+      <article class="card now">
+        <p class="now__kicker">Game development</p>
+        <h3>HD-2D Dungeon Adventure</h3>
+        <p>Building an HD-2D-style dungeon adventure in Unreal Engine 5 with C++ and PaperZD. <a href="{{ '/games/' | relative_url }}">See the games</a>.</p>
+      </article>
+      <article class="card now">
+        <p class="now__kicker">Learning</p>
+        <h3>Japanese</h3>
+        <p>Preparing for the JLPT N4. I also speak Italian (native) and English (fluent, IELTS 8.0).</p>
+      </article>
+    </div>
+  </section>
+
   <section class="section contact" aria-labelledby="contact-title">
     <h2 id="contact-title">Let's talk</h2>
-    <p>Questions about RAG, agents, multi-agent RL or one of my projects? Email is the quickest way to reach me.</p>
+    <p>Questions about small language models, agents, multi-agent RL or one of my projects? Email is the quickest way to reach me.</p>
     <div class="contact__actions">
       <a class="btn btn--primary" href="mailto:{{ site.email }}">{% include icon.html name="mail" px=16 %} {{ site.email }}</a>
       <a class="btn btn--ghost" href="https://www.linkedin.com/in/federico-rullo-683677145" target="_blank" rel="noopener">{% include icon.html name="linkedin" px=16 %} LinkedIn</a>

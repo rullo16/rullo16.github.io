@@ -4,8 +4,8 @@ title: Education
 permalink: /education/
 eyebrow: Study
 heading: Education
-intro: Two dissertations, both on agents that learn to cooperate.
-description: Federico Rullo's education in artificial intelligence at the University of Bologna and computing science at the University of Aberdeen.
+intro: A thesis and a dissertation, both on multi-agent reinforcement learning.
+description: Federico Rullo's education, covering the MSc programme in Artificial Intelligence at the University of Bologna and a BSc in Computing Science from the University of Aberdeen.
 ---
 <div class="grid grid--2">
   {%- for e in site.data.education %}
@@ -19,7 +19,7 @@ description: Federico Rullo's education in artificial intelligence at the Univer
     {%- if e.years %}<p class="edu__years">{% include icon.html name="calendar" px=15 %}{{ e.years }}</p>{% endif %}
     {%- if e.status %}<p class="edu__status">{{ e.status }}</p>{% endif %}
     <div class="edu__thesis">
-      <p class="edu__label">Dissertation</p>
+      <p class="edu__label">{{ e.thesis_label | default: "Dissertation" }}</p>
       <p class="edu__title">{{ e.thesis }}</p>
       {%- if e.thesis_note %}<p class="edu__note">{{ e.thesis_note }}</p>{% endif %}
     </div>

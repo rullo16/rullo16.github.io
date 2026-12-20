@@ -4,8 +4,8 @@ title: Projects
 permalink: /projects/
 eyebrow: Work
 heading: Projects
-intro: Production RAG and agent systems, EU research, and multi-agent reinforcement learning.
-description: Projects by Federico Rullo, including a RAG compliance product, a cybersecurity agent platform, a Graph-RAG knowledge base and MAPPO for multi-agent drone navigation.
+intro: An agentic platform on small language models, production RAG, a Graph-RAG knowledge base and multi-agent reinforcement learning.
+description: Projects by Federico Rullo, including an on-premises agentic platform built on fine-tuned small language models, a RAG compliance product, a Graph-RAG knowledge base and MAPPO for multi-agent drone navigation.
 ---
 {%- assign data = site.data.projects -%}
 
@@ -17,9 +17,11 @@ description: Projects by Federico Rullo, including a RAG compliance product, a c
       {%- if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}
     </p>
     <h2 class="case__title">{{ p.title }}</h2>
-    <p class="lede">{{ p.summary }}</p>
+    <p class="lede">{{ p.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   </div>
-  <div class="case__grid">
+  {%- assign has_chart = false -%}
+  {%- if p.chart == "before-after" or p.chart == "results" %}{% assign has_chart = true %}{% endif %}
+  <div class="case__grid{% unless has_chart %} case__grid--single{% endunless %}">
     <div class="case__body">
       <h3>How it works</h3>
       <ul class="checklist">
@@ -27,14 +29,23 @@ description: Projects by Federico Rullo, including a RAG compliance product, a c
         <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
         {%- endfor %}
       </ul>
-      <h3>From 2% to 99.5%</h3>
-      <p>{{ p.story }}</p>
+      {%- if p.story %}
+      <h3>{{ p.story_title | default: "The story" }}</h3>
+      <p>{{ p.story | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
       {% include tags.html tags=p.tags %}
       {% include links.html links=p.links %}
     </div>
+    {%- if has_chart %}
     <div class="case__chart">
-      {% include results-chart.html id="case-results" %}
+      {%- assign chart_id = p.id | append: "-chart" %}
+      {%- if p.chart == "before-after" %}
+        {% include before-after-chart.html id=chart_id %}
+      {%- else %}
+        {% include results-chart.html id=chart_id %}
+      {%- endif %}
     </div>
+    {%- endif %}
   </div>
 </article>
 {%- endif %}{% endfor %}

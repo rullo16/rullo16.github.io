@@ -1,0 +1,44 @@
+# Measured results from VIGILANCE, as reported in my CV.
+# `before` / `after` only position the dots on the 0 to 1 axis and are never
+# printed. `before_text` / `after_text` are what the page shows, so counts
+# such as "13 of 14" stay counts and never become percentages.
+
+groups:
+  - title: Fine-tuned 360M-parameter cybersecurity agent
+    before_label: Base model
+    after_label: Fine-tuned
+    rows:
+      - label: Grounded token-F1
+        before: 0.64
+        after: 0.90
+        before_text: "0.64"
+        after_text: "0.90"
+      - label: Correct citations
+        before: 0
+        after: 0.86
+        before_text: "0"
+        after_text: "0.86"
+      - label: Unanswerable questions refused
+        before: 0
+        after: 0.929
+        before_text: "0"
+        after_text: "13 of 14"
+
+  - title: ATT&CK technique classifier
+    before_label: TF-IDF baseline
+    after_label: Classifier
+    rows:
+      - label: Macro-F1
+        before: 0.61
+        after: 0.74
+        before_text: "0.61"
+        after_text: "0.74"
+
+# Results that do not fit the 0 to 1 axis, listed under the chart.
+also:
+  - label: Agent perplexity, base model to fine-tuned
+    value: 5.18 → 2.82
+    note: lower is better
+  - label: Water-plant attack detector
+    value: 8 of 8 attacks caught
+    note: with 1 false alarm

@@ -4,13 +4,13 @@ title: Experience
 permalink: /experience/
 eyebrow: Career
 heading: Professional experience
-intro: From RAG products and EU research at GFT to multi-agent RL research in Japan.
-description: Federico Rullo's professional experience as an ML Engineer at GFT Technologies, leading RAG, agent and EU research projects, and as a deep reinforcement learning research intern at Kyushu University.
+intro: From an agentic platform on small language models and a RAG product at GFT to multi-agent RL research in Japan.
+description: Federico Rullo's professional experience as an ML Engineer at GFT Technologies, covering an on-premises agentic platform on small language models, a RAG compliance product and EU research projects, and as a deep reinforcement learning research intern at Kyushu University.
 ---
 <ol class="timeline">
   {%- for job in site.data.experience %}
   <li class="timeline__item{% if job.current %} is-current{% endif %}">
-    <article class="card job">
+    <article class="card job" id="{{ job.org | slugify }}">
       <header class="job__head">
         <div>
           <h2 class="job__role">{{ job.role }}</h2>
@@ -24,7 +24,7 @@ description: Federico Rullo's professional experience as an ML Engineer at GFT T
         </p>
       </header>
 
-      {%- if job.summary %}<p class="job__summary">{{ job.summary }}</p>{% endif %}
+      {%- if job.summary %}<p class="job__summary">{{ job.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif %}
 
       {%- for section in job.sections %}
       <h3 class="job__section">{{ section.title }}{% if section.meta %}<span class="job__section-meta">{{ section.meta }}</span>{% endif %}</h3>
@@ -33,6 +33,9 @@ description: Federico Rullo's professional experience as an ML Engineer at GFT T
         <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
         {%- endfor %}
       </ul>
+      {%- if section.link %}
+      <p class="job__more"><a class="more-link" href="{{ section.link | relative_url }}">Project details<span class="sr-only">: {{ section.title | split: ":" | first }}</span> {% include icon.html name="arrow-right" px=15 %}</a></p>
+      {%- endif %}
       {%- endfor %}
 
       {%- if job.outcome %}

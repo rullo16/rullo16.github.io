@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  Source for assets/img/og-card.png, the image shown when the site is shared.
+  To regenerate: open this file in a browser window sized 1200 x 630 and take a
+  screenshot of the page, then save it as assets/img/og-card.png.
+  This folder is excluded from the built site (see `exclude` in _config.yml).
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Social preview card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; font-family: "DM Sans", sans-serif; color: #f8fafc;
+    background:
+      radial-gradient(900px 420px at 10% 0%, rgba(20, 184, 166, 0.24), transparent 60%),
+      radial-gradient(700px 400px at 100% 100%, rgba(251, 191, 36, 0.10), transparent 60%),
+      linear-gradient(180deg, #0b1120, #0f172a);
+  }
+  canvas { position: absolute; inset: 0; }
+  .wrap { position: absolute; left: 88px; top: 92px; right: 88px; }
+  img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(45, 212, 191, 0.55); box-shadow: 0 0 0 8px rgba(45, 212, 191, 0.08); }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase; color: #2dd4bf; margin: 36px 0 10px; }
+  h1 { font-size: 96px; line-height: 1; letter-spacing: -0.035em; margin: 0 0 22px; font-weight: 700; }
+  .sub { font-size: 31px; color: #cbd5e1; margin: 0; max-width: 900px; line-height: 1.35; }
+  .url { position: absolute; right: 88px; bottom: 56px; margin: 0; font-family: "JetBrains Mono", monospace; font-size: 24px; color: #94a3b8; }
+  .url b { color: #2dd4bf; font-weight: 500; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="wrap">
+  <img src="../assets/profile-picture.jpg" alt="">
+  <p class="eyebrow">ML Engineer · Milan</p>
+  <h1>Federico Rullo</h1>
+  <p class="sub">AI systems from prototype to production.<br>Small language models, agents and multi-agent RL.</p>
+</div>
+<p class="url"><b>rullo16</b>.github.io</p>
+<script>
+  // A fixed scatter of drones, goals and no-fly zones on the right-hand side.
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var c = document.getElementById('c').getContext('2d');
+  var zones = [[930, 140, 54], [1090, 300, 40]];
+  for (var i = 0; i < 26; i++) {
+    var x = 790 + rnd() * 390, y = 24 + rnd() * 370, a = rnd() * Math.PI * 2;
+    if (zones.some(function (z) { return Math.hypot(x - z[0], y - z[1]) < z[2] + 10; })) continue;
+    c.strokeStyle = 'rgba(45, 212, 191, 0.22)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(a) * 40, y - Math.sin(a) * 40); c.stroke();
+    c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#2dd4bf';
+    c.beginPath(); c.moveTo(9, 0); c.lineTo(-6, 5.4); c.lineTo(-3, 0); c.lineTo(-6, -5.4); c.closePath(); c.fill(); c.restore();
+    if (i % 2 === 0) { c.strokeStyle = 'rgba(251, 191, 36, 0.7)'; c.lineWidth = 2; c.beginPath(); c.arc(800 + rnd() * 370, 30 + rnd() * 350, 5, 0, 7); c.stroke(); }
+  }
+  c.fillStyle = 'rgba(148, 163, 184, 0.06)'; c.strokeStyle = 'rgba(148, 163, 184, 0.2)'; c.lineWidth = 1.5;
+  zones.forEach(function (z) { c.beginPath(); c.arc(z[0], z[1], z[2], 0, 7); c.fill(); c.stroke(); });
+</script>
+</body>
+</html>

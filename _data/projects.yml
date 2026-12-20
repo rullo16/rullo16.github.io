@@ -15,12 +15,56 @@ categories:
     label: Vision
 
 items:
+  - id: vigilance
+    title: "VIGILANCE: Agentic AI Platform on Small Language Models"
+    badge: GFT · Task lead · 2026 to present
+    category: agents
+    featured: true
+    case_study: true
+    chart: before-after
+    story_title: What comes next
+    summary: >-
+      An agentic AI platform built on fine-tuned small language models. A
+      hierarchical agent architecture routes each task to a specialised small
+      language model (Qwen, Mistral, Gemma) rather than a single large model.
+      It is built for on-premises, CPU-based deployment, which supports EU data
+      sovereignty.
+    highlights:
+      - >-
+        **Architecture**: hierarchical agent orchestration with LangGraph. The
+        agents are packaged as containerised microservices that use Neo4j and
+        Qdrant backends.
+      - >-
+        **Fine-tuning**: LoRA/QLoRA with Unsloth, then 4- or 8-bit
+        quantisation. Fine-tuning raised a 360M-parameter cybersecurity
+        agent's grounded token-F1 from 0.64 to 0.90 and its correct citations
+        from 0 to 0.86 against its base model. The agent refused 13 of 14
+        unanswerable questions (base model: 0).
+      - >-
+        **Classifiers and detectors**: an ATT&CK technique classifier with
+        macro-F1 0.74 against 0.61 for a TF-IDF baseline, and a water-plant
+        attack detector that caught all 8 attacks with 1 false alarm.
+      - >-
+        **Model lifecycle**: fully open-source and CPU-only, covering data
+        validation, training, evaluation gates, model registry and serving with
+        Dagster and MLflow. It has 45 pipeline assets, 31 data checks and 2,194
+        automated tests.
+      - >-
+        **Serving**: for a partner project, an OpenAI-compatible gateway on
+        GCP that serves four chat models.
+    story: >-
+      I presented the platform internally as a potential GFT group asset, and
+      adoption is planned in Spain and Germany.
+    tags: [Small language models, LoRA / QLoRA, Unsloth, LangGraph, Neo4j, Qdrant, Dagster, MLflow]
+
   - id: mappo-drones
     title: MAPPO for Multi-Agent Drone Navigation
-    badge: MSc dissertation · Kyushu University
+    badge: MSc thesis · Kyushu University
     category: rl
     featured: true
     case_study: true
+    chart: results
+    story_title: From 2% to 99.5%
     summary: >-
       A swarm of drones learns to reach its goals through cluttered 3D airspace
       using only its own camera and sensor readings. The environment is built
@@ -39,16 +83,21 @@ items:
         frozen during RL, adds 13 points on the cluttered level over a random
         encoder.
       - >-
-        **Baselines**: an MPPI controller with a learned dynamics model and a
-        privileged proportional controller that is handed the goal direction.
+        **Baselines**: an MPPI controller with a learned dynamics model (0% on
+        the hardest level) and a privileged proportional controller that is
+        handed the goal direction (67%).
+      - >-
+        **Ablations**: each variant retrained from scratch. The curiosity
+        module turned out to be unnecessary: without it the policy still
+        reaches 100% on the hardest level.
       - >-
         **Engineering**: independent per-agent episodes through the low-level
         ML-Agents API, training health monitors that abort stalled runs, a
         pytest suite in CI and Weights & Biases logging.
     story: >-
       An earlier 2.39M-step run reached only 2% success. The post-mortem found
-      an oversized entropy bonus, a curiosity module trained on misaligned
-      pairs, a vision checkpoint that silently failed to load, a curriculum
+      five root causes: an oversized entropy bonus, a curiosity module trained
+      on misaligned pairs, a vision checkpoint that silently failed to load, a curriculum
       gate that could never trigger, and a progress reward that paid drones to
       oscillate in place. Fixing those bugs, making the reward potential-based
       and symmetric, giving each drone its own goal and letting episodes end
@@ -64,82 +113,59 @@ items:
 
   - id: smart-compliance
     title: "Smart Compliance: RAG for Financial Services"
-    badge: GFT product · Team lead, 4 engineers
+    badge: GFT product · Team lead · 2023 to 2024
     category: agents
     featured: true
+    wide: true
     summary: >-
-      A retrieval-augmented generation product that automates compliance
-      checks for financial-services clients. I led the team that
-      fast-prototyped it and took it to commercial deployment, and mentored
-      engineers new to machine learning on retrieval and evaluation.
+      A RAG-powered compliance product for financial services. I led the
+      four-person team that fast-prototyped it and took it to its first
+      commercial release, then handed it over to the delivery team.
     highlights:
       - >-
-        **Retrieval**: hybrid dense and lexical retrieval with cross-encoder
-        reranking, structure-aware chunking, and permission pre-filtering inside
-        the vector query rather than after retrieval.
+        **Diagnosis**: outdated policy versions were outranking the correct
+        passage. I analysed retrieval logs to separate ranking errors from
+        generation errors.
       - >-
-        **Evaluation**: a retrieval regression suite (faithfulness, context
-        precision and recall on a curated set) that runs on every pipeline
-        change before release.
+        **Retrieval and ranking**: dense and lexical search, cross-encoder
+        reranking, structure-aware chunking, version-aware metadata and
+        permission filters inside the vector query.
       - >-
-        **Backend**: Python, FastAPI, Flask and SQLAlchemy with error handling,
-        logging and monitoring, shipped as containerised microservices on GCP
-        and Azure through GitHub Actions CI/CD.
-    tags: [RAG, Hybrid retrieval, Reranking, FastAPI, SQLAlchemy, GCP, Azure]
-
-  - id: vigilance
-    title: "VIGILANCE: Cybersecurity Agent Platform"
-    badge: EU project · Task lead, 2 workstreams
-    category: agents
-    featured: true
-    summary: >-
-      An EU-funded Zero Trust cybersecurity platform. I lead the agent
-      repository and orchestration workstreams: multi-step agent workflows that
-      use tools and produce structured outputs, built with LangGraph on a Neo4j
-      knowledge graph and Qdrant vector retrieval.
-    highlights:
+        **Evaluation**: a curated benchmark that measures faithfulness, context
+        precision and recall for every retrieval change.
       - >-
-        **Evaluation harness**: decides which models and agents reach
-        production, with trajectory-level tracing, tool-call success and
-        routing precision. Promotion needs a defined margin over the incumbent.
+        **Backend**: Python (FastAPI, Flask, SQLAlchemy) with error handling,
+        logging and monitoring, deployed as containerised microservices on GCP
+        and Azure with Docker, Kubernetes and GitHub Actions CI/CD.
       - >-
-        **MLOps**: Dagster orchestration, MLflow tracking and model registry,
-        staged promotion with monitoring, drift detection and one-step
-        rollback.
-      - >-
-        **Knowledge**: threat-intelligence standards (STIX 2.1, TAXII, MITRE
-        ATT&CK) in the graph, with RotatE graph embeddings and SecureBERT for
-        domain text.
-      - Agents run as containerised microservices.
-    tags: [LangGraph, Neo4j, Qdrant, Dagster, MLflow, Docker]
+        **Mentoring**: mentored engineers moving into machine learning, with a
+        focus on RAG systems and retrieval evaluation.
+    tags: [RAG, Hybrid retrieval, Cross-encoder reranking, FastAPI, Kubernetes, GCP, Azure]
 
   - id: reaict
     title: "REAICT: Graph-RAG Knowledge Base"
-    badge: Team lead
+    badge: GFT · Team lead · 2025
     category: agents
     featured: true
     summary: >-
-      A centralised cultural knowledge base built on a Graph-RAG architecture.
+      A cultural knowledge base built on a Graph-RAG architecture.
     highlights:
-      - >-
-        Designed the Neo4j schema: the nodes, relationships and indexed
-        properties that directly govern retrieval quality.
-      - >-
-        Built the backend with FastAPI and Neo4j, and mentored junior
-        developers on the project.
+      - Designed the Neo4j schema that governs Graph-RAG retrieval quality.
+      - Built the backend with FastAPI and Neo4j, and mentored junior developers.
     tags: [Graph-RAG, Neo4j, FastAPI]
 
   - id: kyklos
     title: "KYKLOS: Industrial IoT Data Pipeline"
-    badge: Team lead, 3 engineers
+    badge: GFT · Team lead · 2021 to 2023
     category: data
+    featured: true
     summary: >-
-      Led a three-person team developing a data science pipeline for
-      industrial IoT data.
+      An industrial IoT data-science pipeline that extends Apache StreamPipes.
+      I led the three-person team and worked directly with the upstream
+      maintainers.
     highlights:
-      - Extended the open-source StreamPipes project.
-      - Built a Spring Boot and Java web application on PostgreSQL for pipeline configuration.
-    tags: [StreamPipes, Spring Boot, Java, PostgreSQL]
+      - Built a Spring Boot and Java web application with PostgreSQL for pipeline configuration.
+    tags: [Apache StreamPipes, Spring Boot, Java, PostgreSQL]
 
   - id: nlp
     title: "NLP: Sexism Detection & Biomedical Knowledge Graphs"
@@ -157,6 +183,19 @@ items:
         named entities, REBEL for relations, BioBERT embeddings and a Kùzu
         graph database, built for a University of Bologna collaboration.
     tags: [Hugging Face, BiLSTM, RoBERTa, Mistral-7B, GLiNER2, Kùzu]
+
+  - id: art-critic
+    title: "Multimodal: Art-Critic"
+    category: vision
+    summary: >-
+      A vision-language system that analyses paintings and writes
+      critic-style descriptions of them, then can render a new image from the
+      description in a different artistic style. Combines fine-tuned Hugging
+      Face captioning models with ResNet and ResNeXt classifiers.
+    tags: [Hugging Face, ResNet, Transfer learning]
+    links:
+      - label: Code
+        url: https://github.com/rullo16/Art
 
   - id: adversar
     title: Extending Adversarial MARL in Rescue Missions
@@ -201,19 +240,6 @@ items:
       A Python MARL framework deployed on AWS, with a Fair-DQN agent that
       mitigates bias in a simulated robotic warehouse, built in PyTorch.
     tags: [Fair-DQN, AWS, PyTorch]
-
-  - id: art-critic
-    title: "Multimodal: Art-Critic"
-    category: vision
-    summary: >-
-      A vision-language system that analyses paintings and writes
-      critic-style descriptions of them, then can render a new image from the
-      description in a different artistic style. Combines fine-tuned Hugging
-      Face captioning models with ResNet and ResNeXt classifiers.
-    tags: [Hugging Face, ResNet, Transfer learning]
-    links:
-      - label: Code
-        url: https://github.com/rullo16/Art
 
 # Smaller or older work, listed compactly under the project grid.
 more:

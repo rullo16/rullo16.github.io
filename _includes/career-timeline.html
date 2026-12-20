@@ -1,0 +1,49 @@
+{%- comment -%}
+  Career timeline (Gantt style) drawn from _data/timeline.yml.
+  The axis starts at `axis_from` and always ends at the current year, so it
+  grows by itself. Usage: {% include career-timeline.html id="home-timeline" %}
+  Variables are prefixed with tl_ because Liquid assigns inside an include are
+  visible to the page that includes it.
+{%- endcomment -%}
+{%- assign tl_data = site.data.timeline -%}
+{%- assign tl_id = include.id | default: "timeline" -%}
+{%- assign tl_from = tl_data.axis_from | plus: 0 -%}
+{%- assign tl_to = site.time | date: '%Y' | plus: 0 -%}
+{%- assign tl_years = tl_to | minus: tl_from | plus: 1 -%}
+{%- assign tl_last = tl_years | minus: 1 -%}
+{%- assign tl_now = site.time | date: '%-m' | times: 1.0 | divided_by: 12 -%}
+<figure class="tl" aria-labelledby="{{ tl_id }}-caption" style="--years: {{ tl_years }}">
+  <figcaption class="tl__caption" id="{{ tl_id }}-caption">
+    Career timeline, {{ tl_from }} to {{ tl_to }}. Filled bars are ongoing. Where only years are given, a bar spans whole calendar years.
+  </figcaption>
+  <div class="tl__row tl__row--axis" aria-hidden="true">
+    <span></span>
+    <span class="tl__axis">
+      {%- for i in (0..tl_last) %}<span class="tl__year">{{ tl_from | plus: i }}</span>{% endfor -%}
+    </span>
+  </div>
+  <ol class="tl__rows">
+    {%- for it in tl_data.items %}
+      {%- assign tl_s = it.from | minus: tl_from | times: 1.0 -%}
+      {%- if it.from_month -%}
+        {%- assign tl_m = it.from_month | minus: 1 | times: 1.0 | divided_by: 12 -%}
+        {%- assign tl_s = tl_s | plus: tl_m -%}
+      {%- endif -%}
+      {%- if it.ongoing -%}
+        {%- assign tl_e = tl_to | minus: tl_from | plus: tl_now -%}
+      {%- elsif it.to_month -%}
+        {%- assign tl_m = it.to_month | times: 1.0 | divided_by: 12 -%}
+        {%- assign tl_e = it.to | minus: tl_from | plus: tl_m -%}
+      {%- else -%}
+        {%- assign tl_e = it.to | minus: tl_from | plus: 1.0 -%}
+      {%- endif %}
+    <li class="tl__row{% if it.ongoing %} is-ongoing{% endif %}">
+      <span class="tl__text">
+        <span class="tl__title"><a class="tl__name" href="{{ it.url | relative_url }}">{{ it.label }}</a> <span class="tl__org">{{ it.org }}</span></span>
+        <span class="tl__meta">{{ it.kind }} · {{ it.dates }}</span>
+      </span>
+      <span class="tl__track" aria-hidden="true"><span class="tl__bar" style="--s: {{ tl_s | round: 3 }}; --e: {{ tl_e | round: 3 }}"></span></span>
+    </li>
+    {%- endfor %}
+  </ol>
+</figure>

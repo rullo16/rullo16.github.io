@@ -1,10 +1,13 @@
 title: Federico Rullo
-tagline: ML Engineer · RAG & Agents · MLOps · Multi-Agent RL
+# Job title shown in the home page hero and the footer. If it changes, also
+# update `tagline` and `description` below and the places listed in README.md.
+role: ML Engineer
+tagline: ML Engineer · Small Language Models · Agents & Retrieval · Multi-Agent RL
 description: >-
-  Federico Rullo is an ML Engineer in Milan who takes AI systems from prototype
-  to production: retrieval and agent architectures, the backends that serve
-  them, and the MLOps and evaluation that make them safe to ship. Research
-  background in multi-agent reinforcement learning.
+  Federico Rullo is an ML Engineer at GFT Technologies in Milan who takes AI
+  systems from prototype to production. He leads the development of an
+  on-premises agentic platform built on fine-tuned small language models, and
+  has a research background in multi-agent reinforcement learning.
 email: rullofederico@pm.me
 lang: en-GB
 url: "https://rullo16.github.io"
@@ -46,3 +49,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - .github
+  - tools

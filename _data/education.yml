@@ -1,9 +1,12 @@
+# `thesis_label` is the heading shown above the title (Thesis / Dissertation).
+
 - school: University of Bologna
   url: https://www.unibo.it/en
-  degree: MSc in Artificial Intelligence
+  degree: MSc programme in Artificial Intelligence
   years: 2021 to 2025
-  status: Coursework and dissertation completed (degree not conferred).
+  status: Completed all coursework and thesis requirements; degree not conferred.
   location: Bologna, Italy
+  thesis_label: Thesis
   thesis: MAPPO for Multi-Agent Drone Navigation
   thesis_note: Conducted at Kyushu University, Japan.
   links:
@@ -17,6 +20,7 @@
   degree: BSc in Computing Science
   years: 2016 to 2020
   location: Aberdeen, United Kingdom
+  thesis_label: Dissertation
   thesis: Norm Emergence in Multi-Agent Systems Using Deep Reinforcement Learning
   links:
     - label: Dissertation (PDF)
