@@ -1,34 +1,38 @@
-# Skill groups follow the CV. Each icon name must exist in _includes/icon.html.
+# Skill groups follow my CV. Each icon name must exist in _includes/icon.html.
+# Quote any item that contains a comma.
 groups:
-  - title: Programming languages
-    icon: code
-    items: [Python (primary), SQL, C++, Java, C#]
-  - title: ML & deep learning
+  - title: Research methods
+    icon: flask
+    items: [Experimental design, Baseline comparisons and ablations, Error analysis and post-mortems, Evaluation methodology]
+  - title: Small and local LLMs
     icon: cpu
-    items: [PyTorch, TensorFlow, scikit-learn, Hugging Face Transformers, Deep RL (MAPPO, SAC, CTDE), Gymnasium, PettingZoo, CUDA, NumPy, Pandas]
-  - title: LLMs & retrieval
-    icon: search
-    items: [RAG architecture, Hybrid retrieval, Reranking, Embeddings, Fine-tuning, Model merging, Structured outputs & tool use, Prompt engineering, RAG & agent evaluation]
-  - title: Agent frameworks
+    items: [Qwen, Mistral, Gemma, LoRA / QLoRA fine-tuning, Unsloth, 4- and 8-bit quantisation, CPU and on-premises deployment, Hugging Face Transformers]
+  - title: Agents and retrieval
     icon: bot
-    items: [LangGraph, LangChain, LlamaIndex, CrewAI]
-  - title: MLOps
+    items: [Hierarchical agent orchestration, LangGraph, LangChain, LlamaIndex, CrewAI, Tool use and structured outputs, RAG architectures, Hybrid retrieval, Embeddings, Cross-encoder reranking, RAG and agent evaluation, Prompt engineering, Fine-tuning and model merging]
+  - title: Reinforcement learning
     icon: activity
-    items: [Dagster, MLflow, Weights & Biases, Model registry & versioning, Experiment tracking, Monitoring & drift detection, CI/CD pipelines]
-  - title: Data & storage
-    icon: database
-    items: [Qdrant, ChromaDB, Neo4j, PostgreSQL, MySQL, Kafka, SQLAlchemy]
-  - title: Backend & infrastructure
+    items: [MAPPO, PPO, SAC, CTDE, Curriculum learning, Contrastive pretraining, Intrinsic curiosity (ICM), Unity ML-Agents, Gymnasium, PettingZoo]
+  - title: Programming and ML
+    icon: code
+    items: [Python (primary), SQL, C++, Java, C#, PyTorch, TensorFlow, scikit-learn, CUDA, NumPy, Pandas]
+  - title: MLOps
     icon: server
-    items: [FastAPI, Flask, Spring Boot, Docker, Kubernetes, GCP, Azure, AWS, GitHub Actions, Git, Linux]
+    items: [Dagster, MLflow, Weights & Biases, CI/CD, Model versioning, Experiment tracking]
+  - title: Backend and data stores
+    icon: database
+    items: [FastAPI, Flask, Spring Boot (Java), SQLAlchemy, PostgreSQL, MySQL, Kafka, Neo4j, Qdrant, ChromaDB]
+  - title: Cloud and DevOps
+    icon: cloud
+    items: [Docker, Kubernetes, GCP, AWS, Azure, GitHub Actions, Git, Linux]
   - title: Game engines
     icon: gamepad
     items: [Unreal Engine 5, Unity, PyGame, PaperZD]
 
 languages:
-  - name: English
-    level: Fluent
   - name: Italian
     level: Native
+  - name: English
+    level: Fluent (IELTS 8.0)
   - name: Japanese
-    level: Basic (JLPT N5)
+    level: Basic (preparing for JLPT N4)

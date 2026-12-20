@@ -1,5 +1,5 @@
 {%- assign p = include.project -%}
-<article class="card project" id="{{ p.id }}" data-category="{{ p.category }}">
+<article class="card project{% if p.wide and include.compact != true %} project--wide{% endif %}" id="{{ p.id }}" data-category="{{ p.category }}">
   {%- assign cat = site.data.projects.categories | where: "id", p.category | first %}
   <p class="project__meta">
     <span class="project__cat">{{ cat.label }}</span>

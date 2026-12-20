@@ -1,0 +1,69 @@
+{%- comment -%}
+  Before/after (dumbbell) chart drawn from _data/vigilance_results.yml.
+  Usage: {% include before-after-chart.html id="home-slm" %}
+{%- endcomment -%}
+{%- assign r = site.data.vigilance_results -%}
+{%- assign cid = include.id | default: "slm-results" -%}
+<figure class="chart ba" data-reveal aria-labelledby="{{ cid }}-title">
+  <figcaption class="chart__head">
+    <p class="chart__title" id="{{ cid }}-title">VIGILANCE models against their baselines</p>
+    <p class="chart__sub">Each line runs from the baseline (hollow dot) to the result (filled dot), on a scale from 0 to 1. Higher is better.</p>
+  </figcaption>
+
+  {%- for g in r.groups %}
+  <p class="chart__group ba__group">
+    <span>{{ g.title | escape }}</span>
+    <span class="ba__legend" aria-hidden="true">
+      <span class="ba__key"><span class="ba__dot ba__dot--before"></span>{{ g.before_label }}</span>
+      <span class="ba__key"><span class="ba__dot ba__dot--after"></span>{{ g.after_label }}</span>
+    </span>
+  </p>
+  <ul class="chart__rows">
+    {%- for row in g.rows %}
+    <li class="ba__row">
+      <span class="chart__label">{{ row.label }}{% if row.note %}<span class="chart__note">{{ row.note }}</span>{% endif %}</span>
+      <span class="ba__values">
+        <span class="sr-only">{{ g.before_label }}: </span><span class="ba__before">{{ row.before_text }}</span>
+        <span class="ba__arrow" aria-hidden="true">→</span><span class="sr-only">, {{ g.after_label }}: </span>
+        <strong class="ba__after">{{ row.after_text }}</strong>
+      </span>
+      <span class="ba__track" aria-hidden="true">
+        <span class="ba__range" style="--a: {{ row.before }}; --b: {{ row.after }}"></span>
+        <span class="ba__dot ba__dot--before" style="--p: {{ row.before }}"></span>
+        <span class="ba__dot ba__dot--after" style="--p: {{ row.after }}"></span>
+      </span>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+  <p class="ba__axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></p>
+
+  {%- if r.also %}
+  <ul class="ba__also">
+    {%- for a in r.also %}
+    <li><span class="ba__also-label">{{ a.label }}</span><span class="ba__also-value"><strong>{{ a.value }}</strong>{% if a.note %} <span class="chart__note">{{ a.note }}</span>{% endif %}</span></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  <details class="chart__table">
+    <summary>Show as a table</summary>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="VIGILANCE results table">
+      <table>
+        <caption class="sr-only">VIGILANCE results, baseline and result for each measure</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          {%- for g in r.groups %}{% for row in g.rows %}
+          <tr>
+            <th scope="row">{{ g.title | escape }}: {{ row.label }}</th>
+            <td>{{ row.before_text }} ({{ g.before_label }})</td>
+            <td>{{ row.after_text }} ({{ g.after_label }})</td>
+          </tr>
+          {%- endfor %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>

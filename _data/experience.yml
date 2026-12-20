@@ -1,83 +1,113 @@
 # Professional experience, newest first.
 # Text fields accept Markdown (**bold**, [links](/projects/), `code`).
-# Each section can have an optional `meta` line, shown next to its title.
+# Each section can have an optional `meta` line (role and dates), shown next to
+# its title, and an optional `link` to a project on the Projects page.
 
 - role: ML Engineer
   org: GFT Technologies SE
   url: https://www.gft.com
   location: Milan, Italy
   start: May 2020
-  end: Present
+  end: present
   current: true
   summary: >-
-    I build and operate production AI systems and lead small teams on EU
-    research projects, taking systems from prototype to commercial deployment:
-    retrieval and agent architecture, the backend that serves it, and the MLOps
-    and evaluation that make it safe to ship.
+    R&D across commercial and EU-funded AI initiatives, including 7 EU research
+    projects. I lead small teams and take systems from prototype to production.
   sections:
-    - title: "Smart Compliance: RAG product for financial services"
-      meta: Team lead, 4 engineers
+    - title: "VIGILANCE: agentic AI platform on small language models"
+      meta: Task lead · 2026 to present
+      link: /projects/#vigilance
       items:
         - >-
-          Led a team of four taking a RAG compliance product from prototype to
-          commercial deployment for clients in financial services, and mentored
-          engineers new to machine learning on retrieval and evaluation.
+          Designed a hierarchical agent architecture that routes tasks to
+          specialised small language models (Qwen, Mistral, Gemma) rather than
+          a single large model. It uses LangGraph, Neo4j and Qdrant and is
+          built for on-premises, CPU-based deployment, which supports EU data
+          sovereignty.
         - >-
-          Designed the retrieval layer: hybrid dense and lexical retrieval with
-          cross-encoder reranking, structure-aware chunking, and permission
-          pre-filtering inside the vector query rather than after retrieval.
+          Fine-tuned the models with LoRA/QLoRA (Unsloth) and quantised them
+          to 4- or 8-bit for on-premises deployment. Fine-tuning raised a
+          360M-parameter cybersecurity agent's grounded token-F1 from 0.64 to
+          0.90 and its correct citations from 0 to 0.86 against its base model,
+          and lowered its perplexity from 5.18 to 2.82. The agent refused 13 of
+          14 unanswerable questions (base model: 0).
         - >-
-          Set up retrieval evaluation as a regression suite (faithfulness,
-          context precision and recall on a curated set) that runs on every
-          pipeline change before release.
+          Trained an ATT&CK technique classifier (macro-F1 0.74 against 0.61
+          for a TF-IDF baseline) and a water-plant attack detector that caught
+          all 8 attacks with 1 false alarm.
         - >-
-          Built the production backend in Python, FastAPI, Flask and SQLAlchemy
-          with error handling, logging and monitoring, and deployed it as
-          containerised microservices on GCP and Azure with GitHub Actions CI/CD.
-    - title: "VIGILANCE: cybersecurity agent platform (EU)"
-      meta: Task lead, 2 workstreams
-      items:
+          Built a fully open-source, CPU-only model lifecycle covering data
+          validation, training, evaluation gates, model registry and serving
+          with Dagster and MLflow: 45 pipeline assets, 31 data checks and 2,194
+          automated tests.
         - >-
-          Lead the agent repository and orchestration workstreams: multi-step
-          agent workflows that use tools and produce structured outputs
-          (LangGraph), backed by a Neo4j knowledge graph and Qdrant vector
-          retrieval, and deployed as containerised microservices.
+          Deployed an OpenAI-compatible gateway on GCP that serves four chat
+          models for a partner project, and packaged the agents as
+          containerised microservices using Neo4j and Qdrant backends.
         - >-
-          Built the evaluation harness that decides which models and agents
-          reach production: trajectory-level tracing, tool-call success and
-          routing precision, with promotion requiring a defined margin over the
-          incumbent.
-        - >-
-          Built an end-to-end MLOps system: Dagster orchestration, MLflow
-          tracking and model registry, staged promotion with monitoring, drift
-          detection and one-step rollback.
+          Presented the platform internally as a potential GFT group asset.
+          Adoption is planned in Spain and Germany.
+
     - title: "REAICT: Graph-RAG knowledge base"
-      meta: Team lead
+      meta: Team lead · 2025
+      link: /projects/#reaict
       items:
         - >-
-          Built a centralised cultural knowledge base on a Graph-RAG
-          architecture, designing the Neo4j schema (nodes, relationships and
-          indexed properties) that directly governs retrieval quality.
+          Built a Graph-RAG cultural knowledge base with a FastAPI and Neo4j
+          backend, designing the Neo4j schema that governs retrieval quality.
+        - Mentored junior developers on the project.
+
+    - title: "Smart Compliance: RAG product for financial services"
+      meta: Team lead, 4 engineers · 2023 to 2024
+      link: /projects/#smart-compliance
+      items:
         - >-
-          Implemented the backend with FastAPI and Neo4j, and mentored junior
-          developers on research projects.
+          Led a four-person team that took a RAG-powered compliance product
+          from prototype to its first commercial release, then handed it over
+          to the delivery team.
+        - >-
+          Diagnosed a retrieval failure where outdated policy versions
+          outranked the correct passage, analysing retrieval logs to separate
+          ranking errors from generation errors.
+        - >-
+          Designed and evaluated a hybrid retrieval and ranking pipeline: dense
+          and lexical search, cross-encoder reranking, structure-aware
+          chunking, version-aware metadata and permission filters inside the
+          vector query.
+        - >-
+          Established a curated evaluation benchmark that measures
+          faithfulness, context precision and recall for every retrieval
+          change.
+        - >-
+          Built the production backend in Python (FastAPI, Flask, SQLAlchemy)
+          with error handling, logging and monitoring, deployed as
+          containerised microservices on GCP and Azure with Docker, Kubernetes
+          and GitHub Actions CI/CD.
+        - >-
+          Mentored engineers moving into machine learning, focusing on RAG
+          systems and retrieval evaluation.
+
     - title: "KYKLOS: industrial IoT data pipeline"
-      meta: Team lead, 3 engineers
+      meta: Team lead, 3 engineers · 2021 to 2023
+      link: /projects/#kyklos
       items:
         - >-
-          Led a three-person team developing a data science pipeline, extending
-          the open-source StreamPipes project.
+          Led a three-person team developing an industrial IoT data-science
+          pipeline that extends Apache StreamPipes, working directly with the
+          upstream maintainers.
         - >-
-          Built a Spring Boot and Java web application on PostgreSQL for
+          Built a Spring Boot and Java web application with PostgreSQL for
           pipeline configuration.
-    - title: Research and EU proposals
+
+    - title: Research funding and partnerships
       items:
         - >-
-          Authored AI proposals securing **€2M+ across 9 EU Horizon projects**,
-          and was a technical contributor to consortium bids (€45M GRAVITON,
-          €35M AGENTIUM).
-        - R&D partnerships with ESA, Toshiba and Philips.
-  tags: [Python, FastAPI, LangGraph, Neo4j, Qdrant, Dagster, MLflow, Docker, Kubernetes, GCP, Azure]
+          Authored the AI sections of **9 EU Horizon proposals that secured
+          over €2M**.
+        - >-
+          Contributed technically to GRAVITON (€45M) and AGENTIUM (€35M), and
+          supported R&D partnerships with ESA, Toshiba and Philips.
+  tags: [Python, LangGraph, LoRA / QLoRA, Unsloth, Neo4j, Qdrant, Dagster, MLflow, FastAPI, Docker, Kubernetes, GCP, Azure]
 
 - role: Research Intern, Deep Reinforcement Learning
   org: Kyushu University
@@ -86,27 +116,28 @@
   start: Oct 2024
   end: Apr 2025
   summary: >-
-    Multi-agent reinforcement learning for autonomous UAV corridor navigation
-    in obstacle-rich 3D environments.
+    Multi-agent reinforcement learning for drone navigation, in the Yamamoto &
+    Themelis Lab.
   sections:
     - title: Key contributions
       items:
         - >-
-          Implemented MAPPO with Centralised Training and Decentralised
-          Execution (CTDE) for multi-agent UAV corridor navigation, and
-          benchmarked it against a SAC approach.
+          Developed multi-agent drone navigation in Unity ML-Agents using MAPPO
+          under Centralised Training with Decentralised Execution (CTDE), trained
+          on onboard camera and sensor inputs with a contrastively pretrained
+          vision encoder and a four-stage curriculum (PyTorch).
         - >-
-          Diagnosed repeated training collapse caused by diverging value loss
-          under premature entropy decay, and resolved it with adaptive
-          KL-divergence entropy scheduling and a four-stage curriculum.
+          Diagnosed a training run that plateaued at 2% success and identified
+          five root causes, including an oversized entropy bonus, misaligned
+          curiosity-training pairs and a reward function that encouraged
+          oscillation. Fixing them and introducing a potential-based reward
+          took the policy to **99.5% success** on the hardest level.
         - >-
-          Reached **96% task success** with **1.9 times the sample efficiency**
-          of the baseline (PyTorch, Unity ML-Agents, PettingZoo).
-        - >-
-          Built the physics-based 3D simulation in Unity and C#, connected to
-          the Python training pipeline through Unity ML-Agents.
+          Benchmarked against a privileged controller (67% success) and
+          model-based MPPI with learned dynamics (0%). Ablations showed that
+          removing the curriculum cut success to 8.5% and a random encoder cut
+          it to 86.5%, while the curiosity module turned out to be unnecessary.
   outcome: >-
-    I continued the project for my MSc dissertation. The final version reaches
-    **99.5% success** on the hardest, cluttered level in deterministic
-    evaluation. [Read the case study](/projects/#mappo-drones).
-  tags: [PyTorch, Unity ML-Agents, PettingZoo, MAPPO, CTDE, SAC, C#]
+    This work is my MSc thesis at the University of Bologna.
+    [Read the case study](/projects/#mappo-drones).
+  tags: [PyTorch, Unity ML-Agents, MAPPO, CTDE, Curriculum learning, Contrastive pretraining]

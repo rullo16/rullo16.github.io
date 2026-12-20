@@ -1,0 +1,76 @@
+# Career timeline shown on the home page, oldest first.
+#
+# `from` and `to` are years. Add `from_month` / `to_month` (1-12) only when the
+# month is known; without them a bar covers whole calendar years. Use
+# `ongoing: true` instead of `to` for anything still running.
+# `kind` is the small label shown next to the dates. `url` is where the row links.
+
+axis_from: 2016
+
+items:
+  - label: BSc in Computing Science
+    org: University of Aberdeen
+    kind: Education
+    from: 2016
+    to: 2020
+    dates: 2016 to 2020
+    url: /education/
+
+  - label: ML Engineer
+    org: GFT Technologies SE
+    kind: Work
+    from: 2020
+    from_month: 5
+    ongoing: true
+    dates: May 2020 to present
+    url: /experience/#gft-technologies-se
+
+  - label: KYKLOS
+    org: Industrial IoT data pipeline
+    kind: GFT project · Team lead
+    from: 2021
+    to: 2023
+    dates: 2021 to 2023
+    url: /projects/#kyklos
+
+  - label: MSc programme in Artificial Intelligence
+    org: University of Bologna
+    kind: Education
+    from: 2021
+    to: 2025
+    dates: 2021 to 2025
+    url: /education/
+
+  - label: Smart Compliance
+    org: RAG product for financial services
+    kind: GFT project · Team lead
+    from: 2023
+    to: 2024
+    dates: 2023 to 2024
+    url: /projects/#smart-compliance
+
+  - label: Research internship
+    org: Kyushu University, Japan
+    kind: Research
+    from: 2024
+    from_month: 10
+    to: 2025
+    to_month: 4
+    dates: Oct 2024 to Apr 2025
+    url: /experience/#kyushu-university
+
+  - label: REAICT
+    org: Graph-RAG knowledge base
+    kind: GFT project · Team lead
+    from: 2025
+    to: 2025
+    dates: "2025"
+    url: /projects/#reaict
+
+  - label: VIGILANCE
+    org: Agentic platform on small language models
+    kind: GFT project · Task lead
+    from: 2026
+    ongoing: true
+    dates: 2026 to present
+    url: /projects/#vigilance
